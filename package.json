@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build && vite build --config vite.runner.config.ts && vite build --config vite.popup.config.ts",
+    "package": "npm run build && rm -f webcp.zip && (cd dist && zip -r ../webcp.zip .)",
     "test": "vitest run",
     "test:watch": "vitest"
   },
