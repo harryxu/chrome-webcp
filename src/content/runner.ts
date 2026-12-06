@@ -5,10 +5,20 @@ import { showToast } from './toast';
 export interface RunnerResponse {
   ok: boolean;
   skipped?: boolean;
+  text?: string;
   message: string;
 }
 
-async function executeAction(actionId: string, onlyIfSelected = false): Promise<RunnerResponse> {
+export interface ExecuteOptions {
+  onlyIfSelected?: boolean;
+  skipClipboard?: boolean;
+}
+
+async function executeAction(
+  actionId: string,
+  options: ExecuteOptions = {},
+): Promise<RunnerResponse> {
+  const { onlyIfSelected = false, skipClipboard = false } = options;
   const action = getCopyAction(actionId);
   if (!action) {
     return { ok: false, message: `Unknown action: ${actionId}` };
@@ -30,6 +40,10 @@ async function executeAction(actionId: string, onlyIfSelected = false): Promise<
     return { ok: false, message: result.message };
   }
 
+  if (skipClipboard) {
+    return { ok: true, text: result.text, message: result.message };
+  }
+
   const copied = await writePlainTextToClipboard(result.text);
   if (!copied) {
     const message = 'Failed to write to clipboard';
@@ -42,3 +56,4 @@ async function executeAction(actionId: string, onlyIfSelected = false): Promise<
 }
 
 (globalThis as Record<string, unknown>).__webcpExecute = executeAction;
+(globalThis as Record<string, unknown>).__webcpShowToast = showToast;

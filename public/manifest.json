@@ -5,6 +5,7 @@
   "description": "Functional copying of selected text on web pages: copy all links or copy as plain text.",
   "permissions": [
     "activeTab",
+    "clipboardWrite",
     "contextMenus",
     "scripting"
   ],
@@ -18,7 +19,8 @@
       "16": "icons/icon-16.png",
       "48": "icons/icon-48.png"
     },
-    "default_title": "WebCP"
+    "default_title": "WebCP",
+    "default_popup": "popup.html"
   },
   "background": {
     "service_worker": "background.js",
